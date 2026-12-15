@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-minidrama-v1",
+  "ontologyApiName": "networkAwaiAppMinidrama",
+  "ontologySha256": "fc1efc51fbba472ac42b57e50e59bb92bf79584788a37e083791773f0400268d",
+  "ontologyMetadataSha256": "c64df326893e60911f1c6fc1b68b37ae5f95e92949e0c2948e7c413a08d4a595",
+  "sdkTreeSha256": "00514f7422e5cb632c9f8c88699f0f17844013dbfefed150026abbd0c0185700",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3e246b2438b6e8ed093fab73bd05c4523f69a43c13183845419a07aa98230858"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e916db93b815bcffcc2585405f835977608c3051a6e115fe74e449d0360db0f0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ea6f55116532496d44732f2b96f33001554be790f829e0e169b84ae314f2a2f1"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceProductionPhase.ts",
+      "sha256": "8a9fecfe7c402717a54aa043ddd11f475d0f4009e68388cf9ec773b5014ddd38"
+    },
+    {
+      "path": "sdk/ontology/actions/commitApprovedEpisode.ts",
+      "sha256": "d08625edd5692f7cbadd4120cb6d7b6b79216169cd4639555949a89ea68f1e76"
+    },
+    {
+      "path": "sdk/ontology/actions/generateEpisodeProposal.ts",
+      "sha256": "2ebc6bdc22f501bd9c648c26b418edbc60f70ea8a0ccb4472d58b9bf6c210058"
+    },
+    {
+      "path": "sdk/ontology/actions/governEpisodeDecision.ts",
+      "sha256": "70ce04e82c48d8d9e9e9a1d991e6b653a4f38550d11db1d3c5b4af1bdb591427"
+    },
+    {
+      "path": "sdk/ontology/actions/publishApprovedEpisode.ts",
+      "sha256": "73d880f7996acd6975777357621faa63d9dc0cb26a9b235ac420facd5f0ec0e3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "37b4bfd3938633ad5e8ebb943be7d7da569747407fe132b008118672418c3512"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "463ee055f97db8452cdb0d69b3c4b734f7830c1ac610fd14ac56a9fd192003d4"
+    },
+    {
+      "path": "sdk/ontology/objects/ApprovedEpisode.ts",
+      "sha256": "49c021021bc3f2941f6288166df5466d40f21f0147b7668783500521e504959b"
+    },
+    {
+      "path": "sdk/ontology/objects/DramaProfile.ts",
+      "sha256": "59b34260b6b7b6e8f614475166b55f5a63f39a2d42efbafad6539a67ee5a3d54"
+    },
+    {
+      "path": "sdk/ontology/objects/EpisodeProposal.ts",
+      "sha256": "77e83ba58aed10a24ea78cdb96e6769acfce130a49453722874739ca32cf58e7"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "a48e8c39e58f57f61750382a6dd9fc2e401cc3996dca23f57664dfea0970a0aa"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionPhase.ts",
+      "sha256": "de6e88182b47b20ebdb39eb52ec4b72aebcb5c208143edb2ca23467bfed32ba4"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicationRecord.ts",
+      "sha256": "fa9a3113076978ac99ce7b0bddf68dcdd113af8ac9e54cb152dcd1a18753eb45"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
