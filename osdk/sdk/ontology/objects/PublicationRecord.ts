@@ -17,13 +17,16 @@ import type {
 
 export namespace PublicationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'episodeId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'publicationId'
+    | 'isLive'
+    | 'ontologyVerificationState'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'videoUrl'
@@ -34,6 +37,12 @@ export namespace PublicationRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +58,9 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EpisodeId'
+     *   display name: 'EntityId'
      */
-    readonly episodeId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,15 +76,27 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PublicationId'
+     *   display name: 'IsLive'
      */
-    readonly publicationId: $PropType['string'];
+    readonly isLive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PublicationRecord';
-  primaryKeyApiName: 'publicationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PublicationRecord.ObjectSet;
     props: PublicationRecord.Props;
     linksType: PublicationRecord.Links;
     strictProps: PublicationRecord.StrictProps;
-    requiredProps: 'publicationId';
+    requiredProps: 'entityId';
     apiName: 'PublicationRecord';
-    description: 'A record of an approved episode being published to the Aozora video surface.';
+    description: 'A record of an approved episode being published to the Aozora creator surface via app-aozora /videos.';
     displayName: 'Publication Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       approvedEpisode: $ObjectMetadata.Link<ApprovedEpisode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'publicationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +193,9 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EpisodeId'
+       *   display name: 'EntityId'
        */
-      episodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +211,27 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicationId'
+       *   display name: 'IsLive'
        */
-      publicationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isLive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.PublicationRecord';
     status: 'ACTIVE';
-    titleProperty: 'publicationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const PublicationRecord = {
   type: 'object',
   apiName: 'PublicationRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'publicationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PublicationRecord',

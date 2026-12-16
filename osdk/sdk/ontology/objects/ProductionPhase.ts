@@ -17,22 +17,38 @@ import type {
 
 export namespace ProductionPhase {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enteredAt'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'phaseId'
+    | 'isBlocking'
+    | 'ontologyVerificationState'
     | 'phaseName'
+    | 'repositoryAnchorId'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly episodes: ApprovedEpisode.ObjectSet;
+    readonly approvedEpisode: $SingleLinkAccessor<ApprovedEpisode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -48,9 +64,9 @@ export namespace ProductionPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EnteredAt'
+     *   display name: 'EntityId'
      */
-    readonly enteredAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -66,21 +82,33 @@ export namespace ProductionPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsBlocking'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isBlocking: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PhaseName'
      */
     readonly phaseName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +142,16 @@ export interface ProductionPhase extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ProductionPhase';
-  primaryKeyApiName: 'phaseId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ProductionPhase.ObjectSet;
     props: ProductionPhase.Props;
     linksType: ProductionPhase.Links;
     strictProps: ProductionPhase.StrictProps;
-    requiredProps: 'phaseId';
+    requiredProps: 'entityId';
     apiName: 'ProductionPhase';
-    description: 'A phase marker in the production pipeline tracking state transitions.';
+    description: 'A phase tracking record within the production pipeline for an approved episode.';
     displayName: 'Production Phase';
     icon: {
       type: 'blueprint';
@@ -132,18 +160,30 @@ export interface ProductionPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      episodes: $ObjectMetadata.Link<ApprovedEpisode, true>;
+      approvedEpisode: $ObjectMetadata.Link<ApprovedEpisode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -159,9 +199,9 @@ export interface ProductionPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnteredAt'
+       *   display name: 'EntityId'
        */
-      enteredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +217,33 @@ export interface ProductionPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsBlocking'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PhaseName'
        */
       phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +259,7 @@ export interface ProductionPhase extends $ObjectTypeDefinition {
     };
     rid: 'ri.ProductionPhase';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +269,7 @@ export const ProductionPhase = {
   type: 'object',
   apiName: 'ProductionPhase',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ProductionPhase',

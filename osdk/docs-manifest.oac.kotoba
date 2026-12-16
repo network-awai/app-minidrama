@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for network-awai/app-minidrama
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.minidramaproduction.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-minidrama")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2315)
+    (:md/sha256 "386d1bbe80bc14470b97ad6bf79d2349d00866ebd8e9a93f58eda75c114402c9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6580)
+    (:md/sha256 "4bf81097c2367bc321f5cd61bf2b2fb020add75a6e7acb3a0dd9c87928b282b4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 3196)
+    (:md/sha256 "6a3ebb838a132d82656076d1de9eeab6dd547b30d677490bdcf607972040fad3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0002-scheduled-auto-publish.md")
+    (:md/role :adr)
+    (:md/bytes 3253)
+    (:md/sha256 "ee8a1549b6358e74ee0b946eaa9aeb99b4bf10300cbb93cdb0bd54a1c52019d8"))
+
+)

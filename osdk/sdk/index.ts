@@ -14,7 +14,9 @@ export {
   ApprovedEpisode,
   DramaProfile,
   EpisodeProposal,
+  RepositoryAnchor,
   GovernanceDecision,
+  SekaiShushuDomain,
   ProductionPhase,
   PublicationRecord,
 } from './ontology/objects.js';

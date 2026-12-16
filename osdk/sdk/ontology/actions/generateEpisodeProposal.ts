@@ -11,23 +11,41 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateEpisodeProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    durationSeconds: {
-      displayName: 'DurationSeconds';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    episodeTitle: {
+      displayName: 'EpisodeTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    estimatedDurationSeconds: {
+      displayName: 'EstimatedDurationSeconds';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,32 +59,32 @@ export namespace generateEpisodeProposal {
       nullable: false;
       type: 'string';
     };
-    profileId: {
-      displayName: 'ProfileId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    proposalId: {
-      displayName: 'ProposalId';
+    proposalTimestamp: {
+      displayName: 'ProposalTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scriptText: {
+      displayName: 'ScriptText';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    scriptDraft: {
-      displayName: 'ScriptDraft';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    shotList: {
-      displayName: 'ShotList';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    theme: {
-      displayName: 'Theme';
+    shotListJson: {
+      displayName: 'ShotListJson';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +104,34 @@ export namespace generateEpisodeProposal {
   };
 
   /**
-   * Invoke DramaLLM to produce a new episode proposal from a given theme.
+   * Invoke DramaLLM to produce a new episode proposal under a drama profile.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly durationSeconds?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly episodeTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly estimatedDurationSeconds?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly profileId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalId: ActionParam.PrimitiveType<'string'>;
+    readonly proposalTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly scriptDraft: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shotList: ActionParam.PrimitiveType<'string'>;
+    readonly scriptText: ActionParam.PrimitiveType<'string'>;
 
-    readonly theme: ActionParam.PrimitiveType<'string'>;
+    readonly shotListJson: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace generateEpisodeProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invoke DramaLLM to produce a new episode proposal from a given theme.
+     * Invoke DramaLLM to produce a new episode proposal under a drama profile.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateEpisodeProposal.Params,
@@ -132,29 +156,32 @@ export namespace generateEpisodeProposal {
 }
 
 /**
- * Invoke DramaLLM to produce a new episode proposal from a given theme.
+ * Invoke DramaLLM to produce a new episode proposal under a drama profile.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [durationSeconds]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} episodeTitle
+ * @param {ActionParam.PrimitiveType<"integer">} [estimatedDurationSeconds]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [profileId]
- * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"string">} scriptDraft
- * @param {ActionParam.PrimitiveType<"string">} shotList
- * @param {ActionParam.PrimitiveType<"string">} theme
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [proposalTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} scriptText
+ * @param {ActionParam.PrimitiveType<"string">} shotListJson
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateEpisodeProposal extends ActionDefinition<generateEpisodeProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateEpisodeProposal';
-    description: 'Invoke DramaLLM to produce a new episode proposal from a given theme.';
+    description: 'Invoke DramaLLM to produce a new episode proposal under a drama profile.';
     displayName: 'Generate Episode Proposal';
     modifiedEntities: {
       EpisodeProposal: {

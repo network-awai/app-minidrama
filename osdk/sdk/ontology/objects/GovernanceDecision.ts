@@ -18,24 +18,34 @@ import type {
 
 export namespace GovernanceDecision {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decidedAt'
-    | 'decisionId'
+    | 'decisionOutcome'
+    | 'decisionTimestamp'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposalId'
+    | 'isApproved'
+    | 'ontologyVerificationState'
     | 'rationale'
+    | 'repositoryAnchorId'
+    | 'reviewerIdentity'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verdict';
+    | 'validationDigest';
 
   export interface Links {
     readonly approvedEpisodes: ApprovedEpisode.ObjectSet;
-    readonly proposal: $SingleLinkAccessor<EpisodeProposal>;
+    readonly episodeProposal: $SingleLinkAccessor<EpisodeProposal>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +55,27 @@ export namespace GovernanceDecision {
     /**
      *   property status: active
      *
-     *   display name: 'DecidedAt'
+     *   display name: 'DecisionOutcome'
      */
-    readonly decidedAt: $PropType['timestamp'] | undefined;
+    readonly decisionOutcome: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'DecisionTimestamp'
      */
-    readonly decisionId: $PropType['string'];
+    readonly decisionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,15 +91,33 @@ export namespace GovernanceDecision {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'IsApproved'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Rationale'
      */
     readonly rationale: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerIdentity'
+     */
+    readonly reviewerIdentity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +130,6 @@ export namespace GovernanceDecision {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -123,16 +151,16 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GovernanceDecision';
-  primaryKeyApiName: 'decisionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GovernanceDecision.ObjectSet;
     props: GovernanceDecision.Props;
     linksType: GovernanceDecision.Links;
     strictProps: GovernanceDecision.StrictProps;
-    requiredProps: 'decisionId';
+    requiredProps: 'entityId';
     apiName: 'GovernanceDecision';
-    description: 'A DramaGovernor decision record that approves or holds an episode proposal.';
+    description: 'A DramaGovernor decision record that approves, holds, or rejects an episode proposal.';
     displayName: 'Governance Decision';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,25 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       approvedEpisodes: $ObjectMetadata.Link<ApprovedEpisode, true>;
-      proposal: $ObjectMetadata.Link<EpisodeProposal, false>;
+      episodeProposal: $ObjectMetadata.Link<EpisodeProposal, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'decisionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,21 +197,27 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecidedAt'
+       *   display name: 'DecisionOutcome'
        */
-      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      decisionOutcome: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
+       *   display name: 'DecisionTimestamp'
        */
-      decisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      decisionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +233,33 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'IsApproved'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Rationale'
        */
       rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerIdentity'
+       */
+      reviewerIdentity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,16 +272,10 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.GovernanceDecision';
     status: 'ACTIVE';
-    titleProperty: 'decisionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +285,7 @@ export const GovernanceDecision = {
   type: 'object',
   apiName: 'GovernanceDecision',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'decisionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GovernanceDecision',

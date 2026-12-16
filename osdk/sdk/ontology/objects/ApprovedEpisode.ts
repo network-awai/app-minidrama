@@ -19,34 +19,40 @@ import type {
 
 export namespace ApprovedEpisode {
   export type PropertyKeys =
-    | 'committedAt'
+    | 'canonicalTargetId'
+    | 'commitTimestamp'
     | 'createdAt'
-    | 'decisionId'
     | 'egressPermitted'
-    | 'episodeId'
+    | 'entityId'
+    | 'episodeTitle'
     | 'executionMode'
-    | 'finalScript'
-    | 'finalShotList'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'phaseId'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'productionPhase'
+    | 'renderingComplete'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly governanceDecision: $SingleLinkAccessor<GovernanceDecision>;
-    readonly productionPhase: $SingleLinkAccessor<ProductionPhase>;
-    readonly publications: PublicationRecord.ObjectSet;
+    readonly productionPhases: ProductionPhase.ObjectSet;
+    readonly publicationRecords: PublicationRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommittedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly committedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommitTimestamp'
+     */
+    readonly commitTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -56,21 +62,21 @@ export namespace ApprovedEpisode {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EpisodeId'
+     *   display name: 'EntityId'
      */
-    readonly episodeId: $PropType['string'];
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EpisodeTitle'
+     */
+    readonly episodeTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,39 +86,33 @@ export namespace ApprovedEpisode {
     /**
      *   property status: active
      *
-     *   display name: 'FinalScript'
-     */
-    readonly finalScript: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FinalShotList'
-     */
-    readonly finalShotList: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'ProductionPhase'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly productionPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RenderingComplete'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly renderingComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,16 +146,16 @@ export interface ApprovedEpisode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ApprovedEpisode';
-  primaryKeyApiName: 'episodeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ApprovedEpisode.ObjectSet;
     props: ApprovedEpisode.Props;
     linksType: ApprovedEpisode.Links;
     strictProps: ApprovedEpisode.StrictProps;
-    requiredProps: 'episodeId';
+    requiredProps: 'entityId';
     apiName: 'ApprovedEpisode';
-    description: 'An episode plan that has passed governance and been committed to the append-only ledger.';
+    description: 'An append-only ledger entry for a governance-approved episode, serving as a work order for the video engine.';
     displayName: 'Approved Episode';
     icon: {
       type: 'blueprint';
@@ -164,26 +164,32 @@ export interface ApprovedEpisode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       governanceDecision: $ObjectMetadata.Link<GovernanceDecision, false>;
-      productionPhase: $ObjectMetadata.Link<ProductionPhase, false>;
-      publications: $ObjectMetadata.Link<PublicationRecord, true>;
+      productionPhases: $ObjectMetadata.Link<ProductionPhase, true>;
+      publicationRecords: $ObjectMetadata.Link<PublicationRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'episodeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommittedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      committedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommitTimestamp'
+       */
+      commitTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +199,21 @@ export interface ApprovedEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EpisodeId'
+       *   display name: 'EntityId'
        */
-      episodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EpisodeTitle'
+       */
+      episodeTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +223,33 @@ export interface ApprovedEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FinalScript'
-       */
-      finalScript: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FinalShotList'
-       */
-      finalShotList: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'ProductionPhase'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      productionPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RenderingComplete'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      renderingComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +265,7 @@ export interface ApprovedEpisode extends $ObjectTypeDefinition {
     };
     rid: 'ri.ApprovedEpisode';
     status: 'ACTIVE';
-    titleProperty: 'episodeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +275,7 @@ export const ApprovedEpisode = {
   type: 'object',
   apiName: 'ApprovedEpisode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'episodeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ApprovedEpisode',

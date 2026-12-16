@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-production-phase": {
       "apiName": "advance-production-phase",
-      "description": "Transition the production pipeline to the next phase.",
+      "description": "Transition an approved episode to the next production phase.",
       "displayName": "Advance Production Phase",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,12 +47,12 @@
           "required": true,
           "typeClasses": []
         },
-        "enteredAt": {
+        "entityId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EnteredAt",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,22 +118,22 @@
             }
           }
         },
-        "isActive": {
+        "isBlocking": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": true,
+          "displayName": "IsBlocking",
+          "required": false,
           "typeClasses": []
         },
-        "phaseId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhaseId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "phaseName": {
@@ -124,6 +142,24 @@
           },
           "description": "",
           "displayName": "PhaseName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
           "required": true,
           "typeClasses": []
         },
@@ -151,7 +187,7 @@
     },
     "commit-approved-episode": {
       "apiName": "commit-approved-episode",
-      "description": "Commit a governance-approved episode plan to the append-only ledger.",
+      "description": "Append an approved episode to the production ledger as a work order.",
       "displayName": "Commit Approved Episode",
       "operations": [
         {
@@ -160,13 +196,22 @@
         }
       ],
       "parameters": {
-        "committedAt": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "commitTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CommittedAt",
-          "required": false,
+          "displayName": "CommitTimestamp",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -178,15 +223,6 @@
           "required": true,
           "typeClasses": []
         },
-        "decisionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DecisionId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -196,12 +232,21 @@
           "required": true,
           "typeClasses": []
         },
-        "episodeId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EpisodeId",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "episodeTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EpisodeTitle",
           "required": true,
           "typeClasses": []
         },
@@ -231,24 +276,6 @@
               }
             }
           }
-        },
-        "finalScript": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FinalScript",
-          "required": true,
-          "typeClasses": []
-        },
-        "finalShotList": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FinalShotList",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -285,31 +312,40 @@
             }
           }
         },
-        "isPublished": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "productionPhase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProductionPhase",
+          "required": true,
+          "typeClasses": []
+        },
+        "renderingComplete": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
+          "displayName": "RenderingComplete",
           "required": false,
           "typeClasses": []
         },
-        "phaseId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhaseId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "title": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Title",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +372,7 @@
     },
     "generate-episode-proposal": {
       "apiName": "generate-episode-proposal",
-      "description": "Invoke DramaLLM to produce a new episode proposal from a given theme.",
+      "description": "Invoke DramaLLM to produce a new episode proposal under a drama profile.",
       "displayName": "Generate Episode Proposal",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -354,15 +399,6 @@
           "required": true,
           "typeClasses": []
         },
-        "durationSeconds": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DurationSeconds",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -370,6 +406,33 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "episodeTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EpisodeTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedDurationSeconds": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationSeconds",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -434,48 +497,48 @@
             }
           }
         },
-        "profileId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProfileId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "proposalId": {
+        "proposalTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposalTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scriptText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScriptText",
           "required": true,
           "typeClasses": []
         },
-        "scriptDraft": {
+        "shotListJson": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScriptDraft",
-          "required": true,
-          "typeClasses": []
-        },
-        "shotList": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShotList",
-          "required": true,
-          "typeClasses": []
-        },
-        "theme": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Theme",
+          "displayName": "ShotListJson",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +566,7 @@
     },
     "govern-episode-decision": {
       "apiName": "govern-episode-decision",
-      "description": "Apply DramaGovernor review to an episode proposal and record approve/hold/reject.",
+      "description": "DramaGovernor reviews and renders a governance decision on an episode proposal.",
       "displayName": "Govern Episode Decision",
       "operations": [
         {
@@ -512,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -521,22 +593,22 @@
           "required": true,
           "typeClasses": []
         },
-        "decidedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DecidedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "decisionId": {
+        "decisionOutcome": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DecisionId",
+          "displayName": "DecisionOutcome",
           "required": true,
+          "typeClasses": []
+        },
+        "decisionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DecisionTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -545,6 +617,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -610,12 +691,21 @@
             }
           }
         },
-        "proposalId": {
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -626,6 +716,24 @@
           "description": "",
           "displayName": "Rationale",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewerIdentity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerIdentity",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -645,15 +753,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verdict": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Verdict",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.govern-episode-decision",
@@ -661,7 +760,7 @@
     },
     "publish-approved-episode": {
       "apiName": "publish-approved-episode",
-      "description": "Publish a committed episode to the Aozora video surface.",
+      "description": "Publish a committed approved episode to the Aozora creator surface.",
       "displayName": "Publish Approved Episode",
       "operations": [
         {
@@ -670,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -688,13 +796,13 @@
           "required": true,
           "typeClasses": []
         },
-        "episodeId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EpisodeId",
-          "required": false,
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -759,13 +867,22 @@
             }
           }
         },
-        "publicationId": {
+        "isLive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsLive",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "publishedAt": {
@@ -775,6 +892,15 @@
           "description": "",
           "displayName": "PublishedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -810,7 +936,7 @@
           },
           "description": "",
           "displayName": "ViewCount",
-          "required": true,
+          "required": false,
           "typeClasses": []
         }
       },
@@ -820,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-minidrama under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ApprovedEpisode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -942,25 +1060,24 @@
           "apiName": "governanceDecision",
           "cardinality": "ONE",
           "displayName": "governanceDecision",
-          "foreignKeyPropertyApiName": "decisionId",
-          "linkTypeRid": "ri.GovernanceDecision.governance-approved-episode.ApprovedEpisode",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GovernanceDecision.approved-as-episode.ApprovedEpisode",
           "objectTypeApiName": "GovernanceDecision",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publications",
+          "apiName": "publicationRecords",
           "cardinality": "MANY",
-          "displayName": "publications",
-          "linkTypeRid": "ri.ApprovedEpisode.approved-episode-publication.PublicationRecord",
+          "displayName": "publicationRecords",
+          "linkTypeRid": "ri.ApprovedEpisode.published-as-record.PublicationRecord",
           "objectTypeApiName": "PublicationRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "productionPhase",
-          "cardinality": "ONE",
-          "displayName": "productionPhase",
-          "foreignKeyPropertyApiName": "phaseId",
-          "linkTypeRid": "ri.ProductionPhase.production-phase-episode.ApprovedEpisode",
+          "apiName": "productionPhases",
+          "cardinality": "MANY",
+          "displayName": "productionPhases",
+          "linkTypeRid": "ri.ApprovedEpisode.has-production-phase.ProductionPhase",
           "objectTypeApiName": "ProductionPhase",
           "status": "ACTIVE"
         }
@@ -969,7 +1086,7 @@
         "aliases": [],
         "apiName": "ApprovedEpisode",
         "datasources": [],
-        "description": "An episode plan that has passed governance and been committed to the append-only ledger.",
+        "description": "An append-only ledger entry for a governance-approved episode, serving as a work order for the video engine.",
         "displayName": "Approved Episode",
         "icon": {
           "color": "#2D72D2",
@@ -977,14 +1094,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "episodeId",
+        "primaryKey": "entityId",
         "properties": {
-          "committedAt": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ApprovedEpisode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "commitTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CommittedAt",
-            "rid": "ri.ApprovedEpisode.committedAt",
+            "displayName": "CommitTimestamp",
+            "rid": "ri.ApprovedEpisode.commitTimestamp",
             "status": {
               "type": "active"
             },
@@ -1003,18 +1132,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DecisionId",
-            "rid": "ri.ApprovedEpisode.decisionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1027,12 +1144,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "episodeId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EpisodeId",
-            "rid": "ri.ApprovedEpisode.episodeId",
+            "displayName": "EntityId",
+            "rid": "ri.ApprovedEpisode.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "episodeTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EpisodeTitle",
+            "rid": "ri.ApprovedEpisode.episodeTitle",
             "status": {
               "type": "active"
             },
@@ -1051,30 +1180,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "finalScript": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FinalScript",
-            "rid": "ri.ApprovedEpisode.finalScript",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "finalShotList": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FinalShotList",
-            "rid": "ri.ApprovedEpisode.finalShotList",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1087,36 +1192,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ApprovedEpisode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "productionPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProductionPhase",
+            "rid": "ri.ApprovedEpisode.productionPhase",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderingComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.ApprovedEpisode.isPublished",
+            "displayName": "RenderingComplete",
+            "rid": "ri.ApprovedEpisode.renderingComplete",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseId",
-            "rid": "ri.ApprovedEpisode.phaseId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "title": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Title",
-            "rid": "ri.ApprovedEpisode.title",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ApprovedEpisode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1150,14 +1267,14 @@
         },
         "rid": "ri.ApprovedEpisode",
         "status": "ACTIVE",
-        "titleProperty": "episodeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "DramaProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1166,11 +1283,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "proposals",
+          "apiName": "episodeProposals",
           "cardinality": "MANY",
-          "displayName": "proposals",
-          "linkTypeRid": "ri.DramaProfile.drama-profile-proposal.EpisodeProposal",
+          "displayName": "episodeProposals",
+          "linkTypeRid": "ri.DramaProfile.has-episode-proposal.EpisodeProposal",
           "objectTypeApiName": "EpisodeProposal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.minidrama-production-to-repository-anchor.DramaProfile",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.minidrama-production-to-canonical-parent.DramaProfile",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1178,7 +1313,7 @@
         "aliases": [],
         "apiName": "DramaProfile",
         "datasources": [],
-        "description": "Configuration profile for a drama production actor including mesh and deployment settings.",
+        "description": "Top-level profile defining a mini-drama series including theme, format constraints, and production metadata.",
         "displayName": "Drama Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1186,14 +1321,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "profileId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorIdentity": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorIdentity",
-            "rid": "ri.DramaProfile.actorIdentity",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DramaProfile.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1224,6 +1359,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DramaProfile.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1248,36 +1395,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isScheduled": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsScheduled",
-            "rid": "ri.DramaProfile.isScheduled",
+            "displayName": "IsActive",
+            "rid": "ri.DramaProfile.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meshManifest": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeshManifest",
-            "rid": "ri.DramaProfile.meshManifest",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DramaProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "profileId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProfileId",
-            "rid": "ri.DramaProfile.profileId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DramaProfile.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionHeight": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResolutionHeight",
+            "rid": "ri.DramaProfile.resolutionHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionWidth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResolutionWidth",
+            "rid": "ri.DramaProfile.resolutionWidth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "seriesTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SeriesTitle",
+            "rid": "ri.DramaProfile.seriesTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetDurationSeconds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TargetDurationSeconds",
+            "rid": "ri.DramaProfile.targetDurationSeconds",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "theme": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Theme",
+            "rid": "ri.DramaProfile.theme",
             "status": {
               "type": "active"
             },
@@ -1311,14 +1518,14 @@
         },
         "rid": "ri.DramaProfile",
         "status": "ACTIVE",
-        "titleProperty": "profileId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EpisodeProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1327,20 +1534,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "governanceDecisions",
-          "cardinality": "MANY",
-          "displayName": "governanceDecisions",
-          "linkTypeRid": "ri.EpisodeProposal.proposal-governance-decision.GovernanceDecision",
-          "objectTypeApiName": "GovernanceDecision",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "dramaProfile",
           "cardinality": "ONE",
           "displayName": "dramaProfile",
-          "foreignKeyPropertyApiName": "profileId",
-          "linkTypeRid": "ri.DramaProfile.drama-profile-proposal.EpisodeProposal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DramaProfile.has-episode-proposal.EpisodeProposal",
           "objectTypeApiName": "DramaProfile",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governanceDecisions",
+          "cardinality": "MANY",
+          "displayName": "governanceDecisions",
+          "linkTypeRid": "ri.EpisodeProposal.governed-by-decision.GovernanceDecision",
+          "objectTypeApiName": "GovernanceDecision",
           "status": "ACTIVE"
         }
       ],
@@ -1348,7 +1555,7 @@
         "aliases": [],
         "apiName": "EpisodeProposal",
         "datasources": [],
-        "description": "A DramaLLM-generated proposal for a vertical mini-drama episode containing theme, script draft, and shot list.",
+        "description": "A DramaLLM-generated proposal containing script, shot list, and production plan for a single episode.",
         "displayName": "Episode Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -1356,8 +1563,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "proposalId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EpisodeProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1370,24 +1589,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durationSeconds": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DurationSeconds",
-            "rid": "ri.EpisodeProposal.durationSeconds",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.EpisodeProposal.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EpisodeProposal.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "episodeTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EpisodeTitle",
+            "rid": "ri.EpisodeProposal.episodeTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedDurationSeconds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EstimatedDurationSeconds",
+            "rid": "ri.EpisodeProposal.estimatedDurationSeconds",
             "status": {
               "type": "active"
             },
@@ -1418,60 +1661,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "profileId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProfileId",
-            "rid": "ri.EpisodeProposal.profileId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EpisodeProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "proposalTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.EpisodeProposal.proposalId",
+            "displayName": "ProposalTimestamp",
+            "rid": "ri.EpisodeProposal.proposalTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scriptDraft": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScriptDraft",
-            "rid": "ri.EpisodeProposal.scriptDraft",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EpisodeProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shotList": {
+          "scriptText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShotList",
-            "rid": "ri.EpisodeProposal.shotList",
+            "displayName": "ScriptText",
+            "rid": "ri.EpisodeProposal.scriptText",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "theme": {
+          "shotListJson": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Theme",
-            "rid": "ri.EpisodeProposal.theme",
+            "displayName": "ShotListJson",
+            "rid": "ri.EpisodeProposal.shotListJson",
             "status": {
               "type": "active"
             },
@@ -1505,14 +1748,14 @@
         },
         "rid": "ri.EpisodeProposal",
         "status": "ACTIVE",
-        "titleProperty": "proposalId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GovernanceDecision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1521,11 +1764,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "proposal",
+          "apiName": "episodeProposal",
           "cardinality": "ONE",
-          "displayName": "proposal",
-          "foreignKeyPropertyApiName": "proposalId",
-          "linkTypeRid": "ri.EpisodeProposal.proposal-governance-decision.GovernanceDecision",
+          "displayName": "episodeProposal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EpisodeProposal.governed-by-decision.GovernanceDecision",
           "objectTypeApiName": "EpisodeProposal",
           "status": "ACTIVE"
         },
@@ -1533,7 +1776,7 @@
           "apiName": "approvedEpisodes",
           "cardinality": "MANY",
           "displayName": "approvedEpisodes",
-          "linkTypeRid": "ri.GovernanceDecision.governance-approved-episode.ApprovedEpisode",
+          "linkTypeRid": "ri.GovernanceDecision.approved-as-episode.ApprovedEpisode",
           "objectTypeApiName": "ApprovedEpisode",
           "status": "ACTIVE"
         }
@@ -1542,7 +1785,7 @@
         "aliases": [],
         "apiName": "GovernanceDecision",
         "datasources": [],
-        "description": "A DramaGovernor decision record that approves or holds an episode proposal.",
+        "description": "A DramaGovernor decision record that approves, holds, or rejects an episode proposal.",
         "displayName": "Governance Decision",
         "icon": {
           "color": "#2D72D2",
@@ -1550,8 +1793,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "decisionId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernanceDecision.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1564,24 +1819,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decidedAt": {
+          "decisionOutcome": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DecidedAt",
-            "rid": "ri.GovernanceDecision.decidedAt",
+            "displayName": "DecisionOutcome",
+            "rid": "ri.GovernanceDecision.decisionOutcome",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionId": {
+          "decisionTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DecisionId",
-            "rid": "ri.GovernanceDecision.decisionId",
+            "displayName": "DecisionTimestamp",
+            "rid": "ri.GovernanceDecision.decisionTimestamp",
             "status": {
               "type": "active"
             },
@@ -1594,6 +1849,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GovernanceDecision.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GovernanceDecision.entityId",
             "status": {
               "type": "active"
             },
@@ -1624,12 +1891,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "isApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsApproved",
+            "rid": "ri.GovernanceDecision.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.GovernanceDecision.proposalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernanceDecision.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1642,6 +1921,30 @@
             },
             "displayName": "Rationale",
             "rid": "ri.GovernanceDecision.rationale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernanceDecision.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerIdentity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerIdentity",
+            "rid": "ri.GovernanceDecision.reviewerIdentity",
             "status": {
               "type": "active"
             },
@@ -1671,30 +1974,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.GovernanceDecision.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.GovernanceDecision",
         "status": "ACTIVE",
-        "titleProperty": "decisionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProductionPhase": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1703,10 +1994,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "episodes",
-          "cardinality": "MANY",
-          "displayName": "episodes",
-          "linkTypeRid": "ri.ProductionPhase.production-phase-episode.ApprovedEpisode",
+          "apiName": "approvedEpisode",
+          "cardinality": "ONE",
+          "displayName": "approvedEpisode",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ApprovedEpisode.has-production-phase.ProductionPhase",
           "objectTypeApiName": "ApprovedEpisode",
           "status": "ACTIVE"
         }
@@ -1715,7 +2007,7 @@
         "aliases": [],
         "apiName": "ProductionPhase",
         "datasources": [],
-        "description": "A phase marker in the production pipeline tracking state transitions.",
+        "description": "A phase tracking record within the production pipeline for an approved episode.",
         "displayName": "Production Phase",
         "icon": {
           "color": "#2D72D2",
@@ -1723,8 +2015,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "phaseId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProductionPhase.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.ProductionPhase.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1749,12 +2065,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "enteredAt": {
+          "entityId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EnteredAt",
-            "rid": "ri.ProductionPhase.enteredAt",
+            "displayName": "EntityId",
+            "rid": "ri.ProductionPhase.entityId",
             "status": {
               "type": "active"
             },
@@ -1785,24 +2101,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isBlocking": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ProductionPhase.isActive",
+            "displayName": "IsBlocking",
+            "rid": "ri.ProductionPhase.isBlocking",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseId",
-            "rid": "ri.ProductionPhase.phaseId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProductionPhase.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1815,6 +2131,30 @@
             },
             "displayName": "PhaseName",
             "rid": "ri.ProductionPhase.phaseName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProductionPhase.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.ProductionPhase.startedAt",
             "status": {
               "type": "active"
             },
@@ -1848,14 +2188,14 @@
         },
         "rid": "ri.ProductionPhase",
         "status": "ACTIVE",
-        "titleProperty": "phaseId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1867,8 +2207,8 @@
           "apiName": "approvedEpisode",
           "cardinality": "ONE",
           "displayName": "approvedEpisode",
-          "foreignKeyPropertyApiName": "episodeId",
-          "linkTypeRid": "ri.ApprovedEpisode.approved-episode-publication.PublicationRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ApprovedEpisode.published-as-record.PublicationRecord",
           "objectTypeApiName": "ApprovedEpisode",
           "status": "ACTIVE"
         }
@@ -1877,7 +2217,7 @@
         "aliases": [],
         "apiName": "PublicationRecord",
         "datasources": [],
-        "description": "A record of an approved episode being published to the Aozora video surface.",
+        "description": "A record of an approved episode being published to the Aozora creator surface via app-aozora /videos.",
         "displayName": "Publication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1885,8 +2225,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "publicationId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1911,12 +2263,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "episodeId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EpisodeId",
-            "rid": "ri.PublicationRecord.episodeId",
+            "displayName": "EntityId",
+            "rid": "ri.PublicationRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1947,12 +2299,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationId": {
+          "isLive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsLive",
+            "rid": "ri.PublicationRecord.isLive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationId",
-            "rid": "ri.PublicationRecord.publicationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1965,6 +2329,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.PublicationRecord.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2022,57 +2398,179 @@
         },
         "rid": "ri.PublicationRecord",
         "status": "ACTIVE",
-        "titleProperty": "publicationId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "minidramaProductionGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "minidramaProductionGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.minidrama-production-to-repository-anchor.DramaProfile",
+          "objectTypeApiName": "DramaProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "minidramaProductionDomainItems",
+          "cardinality": "MANY",
+          "displayName": "minidramaProductionDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.minidrama-production-to-canonical-parent.DramaProfile",
+          "objectTypeApiName": "DramaProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppMinidrama",
-    "description": "Ontology for the vertical mini-drama production pipeline covering episode proposals, governance decisions, shot lists, and publication records.",
-    "displayName": "Mini-Drama Episode Production Ontology",
+    "description": "Governed ontology for vertical mini-drama production covering proposal generation, governance decisions, and publication of approved episodes.",
+    "displayName": "Mini-Drama Production Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-minidrama-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
