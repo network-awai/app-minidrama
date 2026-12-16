@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
 import type { DramaProfile } from './DramaProfile.js';
+import type { GovernanceDecision } from './GovernanceDecision.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,16 +18,19 @@ import type {
 
 export namespace EpisodeProposal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationSeconds'
     | 'egressPermitted'
+    | 'entityId'
+    | 'episodeTitle'
+    | 'estimatedDurationSeconds'
     | 'executionMode'
     | 'governanceStatus'
-    | 'profileId'
-    | 'proposalId'
-    | 'scriptDraft'
-    | 'shotList'
-    | 'theme'
+    | 'ontologyVerificationState'
+    | 'proposalTimestamp'
+    | 'repositoryAnchorId'
+    | 'scriptText'
+    | 'shotListJson'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -40,21 +43,39 @@ export namespace EpisodeProposal {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DurationSeconds'
-     */
-    readonly durationSeconds: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EpisodeTitle'
+     */
+    readonly episodeTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstimatedDurationSeconds'
+     */
+    readonly estimatedDurationSeconds: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +91,33 @@ export namespace EpisodeProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProfileId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly profileId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'ProposalTimestamp'
      */
-    readonly proposalId: $PropType['string'];
+    readonly proposalTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScriptDraft'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scriptDraft: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShotList'
+     *   display name: 'ScriptText'
      */
-    readonly shotList: $PropType['string'] | undefined;
+    readonly scriptText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Theme'
+     *   display name: 'ShotListJson'
      */
-    readonly theme: $PropType['string'] | undefined;
+    readonly shotListJson: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +151,16 @@ export interface EpisodeProposal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EpisodeProposal';
-  primaryKeyApiName: 'proposalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EpisodeProposal.ObjectSet;
     props: EpisodeProposal.Props;
     linksType: EpisodeProposal.Links;
     strictProps: EpisodeProposal.StrictProps;
-    requiredProps: 'proposalId';
+    requiredProps: 'entityId';
     apiName: 'EpisodeProposal';
-    description: 'A DramaLLM-generated proposal for a vertical mini-drama episode containing theme, script draft, and shot list.';
+    description: 'A DramaLLM-generated proposal containing script, shot list, and production plan for a single episode.';
     displayName: 'Episode Proposal';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface EpisodeProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       dramaProfile: $ObjectMetadata.Link<DramaProfile, false>;
       governanceDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +197,27 @@ export interface EpisodeProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationSeconds'
-       */
-      durationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EpisodeTitle'
+       */
+      episodeTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstimatedDurationSeconds'
+       */
+      estimatedDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +233,33 @@ export interface EpisodeProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProfileId'
+       *   display name: 'OntologyVerificationState'
        */
-      profileId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'ProposalTimestamp'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      proposalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScriptDraft'
+       *   display name: 'RepositoryAnchorId'
        */
-      scriptDraft: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShotList'
+       *   display name: 'ScriptText'
        */
-      shotList: $PropertyDef<'string', 'nullable', 'single'>;
+      scriptText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Theme'
+       *   display name: 'ShotListJson'
        */
-      theme: $PropertyDef<'string', 'nullable', 'single'>;
+      shotListJson: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +275,7 @@ export interface EpisodeProposal extends $ObjectTypeDefinition {
     };
     rid: 'ri.EpisodeProposal';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const EpisodeProposal = {
   type: 'object',
   apiName: 'EpisodeProposal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EpisodeProposal',

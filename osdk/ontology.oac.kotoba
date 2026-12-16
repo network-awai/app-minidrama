@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.minidramaepisodeproduction.ontology
+(ontology network.awai.minidramaproduction.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-minidrama")
-  (:iri-base "https://itonami.cloud/ns/minidrama-episode-production#")
+  (:iri-base "https://itonami.cloud/ns/minidrama-production#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :minidrama-episode-production/EpisodeProposal
+  (class :minidrama-production/DramaProfile
     (:extends [:kotoba/Resource])
-    (:implements [:minidrama-episode-production/DomainGovernedArtifact])
-    (:primary-key :minidrama-episode-production/proposalId)
-    (:required [:minidrama-episode-production/proposalId :minidrama-episode-production/theme :minidrama-episode-production/scriptDraft :minidrama-episode-production/shotList :minidrama-episode-production/durationSeconds :minidrama-episode-production/profileId])
-    (:invariant "A proposal must not be committed without a corresponding governance decision of verdict 'approve'.")
-    (:meaning "Enforces the separation between DramaLLM proposals and DramaGovernor decisions"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minidrama-production/entityId)
+    (:required [:minidrama-production/entityId :minidrama-production/seriesTitle :minidrama-production/theme :minidrama-production/targetDurationSeconds :minidrama-production/resolutionWidth :minidrama-production/resolutionHeight :minidrama-production/isActive])
+    (:invariant "An EpisodeProposal must carry a valid validationDigest before it can be submitted for governance.")
+    (:meaning "Gatekeeping boundary between DramaLLM proposal generation and DramaGovernor review"))
 
-  (class :minidrama-episode-production/GovernanceDecision
+  (class :minidrama-production/EpisodeProposal
     (:extends [:kotoba/Resource])
-    (:implements [:minidrama-episode-production/DomainGovernedArtifact])
-    (:primary-key :minidrama-episode-production/decisionId)
-    (:required [:minidrama-episode-production/decisionId :minidrama-episode-production/verdict :minidrama-episode-production/rationale :minidrama-episode-production/decidedAt :minidrama-episode-production/proposalId])
-    (:invariant "Once an ApprovedEpisode is committed, its finalScript and finalShotList fields must never be modified.")
-    (:meaning "Guarantees immutability of committed episode plans"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minidrama-production/entityId)
+    (:required [:minidrama-production/entityId :minidrama-production/episodeTitle :minidrama-production/scriptText :minidrama-production/shotListJson :minidrama-production/estimatedDurationSeconds :minidrama-production/proposalTimestamp])
+    (:invariant "A GovernanceDecision with isApproved=true is required before an ApprovedEpisode can be committed.")
+    (:meaning "Authority boundary where DramaGovernor renders binding decisions on proposals"))
 
-  (class :minidrama-episode-production/ApprovedEpisode
+  (class :minidrama-production/GovernanceDecision
     (:extends [:kotoba/Resource])
-    (:implements [:minidrama-episode-production/DomainGovernedArtifact])
-    (:primary-key :minidrama-episode-production/episodeId)
-    (:required [:minidrama-episode-production/episodeId :minidrama-episode-production/title :minidrama-episode-production/finalScript :minidrama-episode-production/finalShotList :minidrama-episode-production/committedAt :minidrama-episode-production/isPublished :minidrama-episode-production/decisionId :minidrama-episode-production/phaseId])
-    (:invariant "A ProductionPhase may only transition from 'advise' to 'govern', from 'govern' to 'decide', and from 'decide' to 'commit' or 'hold'.")
-    (:meaning "Validates legal state transitions in the production pipeline"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minidrama-production/entityId)
+    (:required [:minidrama-production/entityId :minidrama-production/decisionOutcome :minidrama-production/rationale :minidrama-production/isApproved :minidrama-production/decisionTimestamp :minidrama-production/reviewerIdentity])
+    (:invariant "Once an ApprovedEpisode is committed, its commitTimestamp and validationDigest are immutable.")
+    (:meaning "Immutable record boundary ensuring approved episodes are never mutated or deleted"))
 
-  (class :minidrama-episode-production/PublicationRecord
+  (class :minidrama-production/ApprovedEpisode
     (:extends [:kotoba/Resource])
-    (:implements [:minidrama-episode-production/DomainGovernedArtifact])
-    (:primary-key :minidrama-episode-production/publicationId)
-    (:required [:minidrama-episode-production/publicationId :minidrama-episode-production/videoUrl :minidrama-episode-production/publishedAt :minidrama-episode-production/viewCount :minidrama-episode-production/episodeId])
-    (:invariant "An ApprovedEpisode must have at most one PublicationRecord with isPublished set to true.")
-    (:meaning "Prevents duplicate publications of the same episode"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minidrama-production/entityId)
+    (:required [:minidrama-production/entityId :minidrama-production/episodeTitle :minidrama-production/productionPhase :minidrama-production/commitTimestamp :minidrama-production/renderingComplete])
+    (:invariant "A PublicationRecord can only be created for an ApprovedEpisode with renderingComplete=true.")
+    (:meaning "Egress boundary controlling when approved episodes become publicly visible"))
 
-  (class :minidrama-episode-production/ProductionPhase
+  (class :minidrama-production/PublicationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:minidrama-episode-production/DomainGovernedArtifact])
-    (:primary-key :minidrama-episode-production/phaseId)
-    (:required [:minidrama-episode-production/phaseId :minidrama-episode-production/phaseName :minidrama-episode-production/enteredAt :minidrama-episode-production/isActive])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minidrama-production/entityId)
+    (:required [:minidrama-production/entityId :minidrama-production/videoUrl :minidrama-production/publishedAt :minidrama-production/isLive :minidrama-production/viewCount])
+    (:invariant "A ProductionPhase with isBlocking=true must have completedAt set before any subsequent phase can start.")
+    (:meaning "Ordering constraint ensuring production phases progress linearly"))
+
+  (class :minidrama-production/ProductionPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :minidrama-production/entityId)
+    (:required [:minidrama-production/entityId :minidrama-production/phaseName :minidrama-production/startedAt :minidrama-production/completedAt :minidrama-production/isBlocking])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A phase marker in the production pipeline tracking state transitions."))
+    (:meaning "A phase tracking record within the production pipeline for an approved episode."))
 
-  (class :minidrama-episode-production/DramaProfile
-    (:extends [:kotoba/Resource])
-    (:implements [:minidrama-episode-production/DomainGovernedArtifact])
-    (:primary-key :minidrama-episode-production/profileId)
-    (:required [:minidrama-episode-production/profileId :minidrama-episode-production/actorIdentity :minidrama-episode-production/meshManifest :minidrama-episode-production/isScheduled])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Configuration profile for a drama production actor including mesh and deployment settings."))
+  (relation :minidrama-production/hasEpisodeProposal
+    (:from :minidrama-production/DramaProfile)
+    (:to :minidrama-production/EpisodeProposal)
+    (:foreign-key :minidrama-production/entityId))
 
-  (relation :minidrama-episode-production/proposalGovernanceDecision
-    (:from :minidrama-episode-production/EpisodeProposal)
-    (:to :minidrama-episode-production/GovernanceDecision)
-    (:foreign-key :minidrama-episode-production/proposalId))
+  (relation :minidrama-production/governedByDecision
+    (:from :minidrama-production/EpisodeProposal)
+    (:to :minidrama-production/GovernanceDecision)
+    (:foreign-key :minidrama-production/entityId))
 
-  (relation :minidrama-episode-production/governanceApprovedEpisode
-    (:from :minidrama-episode-production/GovernanceDecision)
-    (:to :minidrama-episode-production/ApprovedEpisode)
-    (:foreign-key :minidrama-episode-production/decisionId))
+  (relation :minidrama-production/approvedAsEpisode
+    (:from :minidrama-production/GovernanceDecision)
+    (:to :minidrama-production/ApprovedEpisode)
+    (:foreign-key :minidrama-production/entityId))
 
-  (relation :minidrama-episode-production/approvedEpisodePublication
-    (:from :minidrama-episode-production/ApprovedEpisode)
-    (:to :minidrama-episode-production/PublicationRecord)
-    (:foreign-key :minidrama-episode-production/episodeId))
+  (relation :minidrama-production/publishedAsRecord
+    (:from :minidrama-production/ApprovedEpisode)
+    (:to :minidrama-production/PublicationRecord)
+    (:foreign-key :minidrama-production/entityId))
 
-  (relation :minidrama-episode-production/productionPhaseEpisode
-    (:from :minidrama-episode-production/ProductionPhase)
-    (:to :minidrama-episode-production/ApprovedEpisode)
-    (:foreign-key :minidrama-episode-production/phaseId))
+  (relation :minidrama-production/hasProductionPhase
+    (:from :minidrama-production/ApprovedEpisode)
+    (:to :minidrama-production/ProductionPhase)
+    (:foreign-key :minidrama-production/entityId))
 
-  (relation :minidrama-episode-production/dramaProfileProposal
-    (:from :minidrama-episode-production/DramaProfile)
-    (:to :minidrama-episode-production/EpisodeProposal)
-    (:foreign-key :minidrama-episode-production/profileId))
+  (cross-relation :minidrama-production/minidramaProductionToRepositoryAnchor
+    (:from :minidrama-production/DramaProfile)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :minidrama-production/repositoryAnchorId))
 
-  (action :minidrama-episode-production/generate-episode-proposal
-    (:target :minidrama-episode-production/EpisodeProposal)
+  (cross-relation :minidrama-production/minidramaProductionToCanonicalParent
+    (:from :minidrama-production/DramaProfile)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :minidrama-production/canonicalTargetId))
+
+  (action :minidrama-production/generate-episode-proposal
+    (:target :minidrama-production/EpisodeProposal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invoke DramaLLM to produce a new episode proposal from a given theme."))
+    (:meaning "Invoke DramaLLM to produce a new episode proposal under a drama profile."))
 
-  (action :minidrama-episode-production/govern-episode-decision
-    (:target :minidrama-episode-production/GovernanceDecision)
+  (action :minidrama-production/govern-episode-decision
+    (:target :minidrama-production/GovernanceDecision)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Apply DramaGovernor review to an episode proposal and record approve/hold/reject."))
+    (:meaning "DramaGovernor reviews and renders a governance decision on an episode proposal."))
 
-  (action :minidrama-episode-production/commit-approved-episode
-    (:target :minidrama-episode-production/ApprovedEpisode)
+  (action :minidrama-production/commit-approved-episode
+    (:target :minidrama-production/ApprovedEpisode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Commit a governance-approved episode plan to the append-only ledger."))
+    (:meaning "Append an approved episode to the production ledger as a work order."))
 
-  (action :minidrama-episode-production/publish-approved-episode
-    (:target :minidrama-episode-production/PublicationRecord)
+  (action :minidrama-production/publish-approved-episode
+    (:target :minidrama-production/PublicationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publish a committed episode to the Aozora video surface."))
+    (:meaning "Publish a committed approved episode to the Aozora creator surface."))
 
-  (action :minidrama-episode-production/advance-production-phase
-    (:target :minidrama-episode-production/ProductionPhase)
+  (action :minidrama-production/advance-production-phase
+    (:target :minidrama-production/ProductionPhase)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transition the production pipeline to the next phase."))
+    (:meaning "Transition an approved episode to the next production phase."))
 
 )

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishApprovedEpisode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,10 +29,10 @@ export namespace publishApprovedEpisode {
       nullable: false;
       type: 'boolean';
     };
-    episodeId: {
-      displayName: 'EpisodeId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -41,10 +47,16 @@ export namespace publishApprovedEpisode {
       nullable: false;
       type: 'string';
     };
-    publicationId: {
-      displayName: 'PublicationId';
+    isLive: {
+      displayName: 'IsLive';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     publishedAt: {
@@ -52,6 +64,12 @@ export namespace publishApprovedEpisode {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,28 +92,34 @@ export namespace publishApprovedEpisode {
     viewCount: {
       displayName: 'ViewCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
   };
 
   /**
-   * Publish a committed episode to the Aozora video surface.
+   * Publish a committed approved episode to the Aozora creator surface.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly episodeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationId: ActionParam.PrimitiveType<'string'>;
+    readonly isLive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -103,13 +127,13 @@ export namespace publishApprovedEpisode {
 
     readonly videoUrl: ActionParam.PrimitiveType<'string'>;
 
-    readonly viewCount: ActionParam.PrimitiveType<'integer'>;
+    readonly viewCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish a committed episode to the Aozora video surface.
+     * Publish a committed approved episode to the Aozora creator surface.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishApprovedEpisode.Params,
@@ -124,28 +148,31 @@ export namespace publishApprovedEpisode {
 }
 
 /**
- * Publish a committed episode to the Aozora video surface.
+ * Publish a committed approved episode to the Aozora creator surface.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [episodeId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} publicationId
+ * @param {ActionParam.PrimitiveType<"boolean">} isLive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} videoUrl
- * @param {ActionParam.PrimitiveType<"integer">} viewCount
+ * @param {ActionParam.PrimitiveType<"integer">} [viewCount]
  */
 export interface publishApprovedEpisode extends ActionDefinition<publishApprovedEpisode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishApprovedEpisode';
-    description: 'Publish a committed episode to the Aozora video surface.';
+    description: 'Publish a committed approved episode to the Aozora creator surface.';
     displayName: 'Publish Approved Episode';
     modifiedEntities: {
       PublicationRecord: {

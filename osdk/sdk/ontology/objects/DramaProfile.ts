@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EpisodeProposal } from './EpisodeProposal.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +19,36 @@ import type {
 
 export namespace DramaProfile {
   export type PropertyKeys =
-    | 'actorIdentity'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isScheduled'
-    | 'meshManifest'
-    | 'profileId'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolutionHeight'
+    | 'resolutionWidth'
+    | 'seriesTitle'
+    | 'targetDurationSeconds'
+    | 'theme'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proposals: EpisodeProposal.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly episodeProposals: EpisodeProposal.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorIdentity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorIdentity: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +64,12 @@ export namespace DramaProfile {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -66,21 +82,51 @@ export namespace DramaProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsScheduled'
+     *   display name: 'IsActive'
      */
-    readonly isScheduled: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeshManifest'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly meshManifest: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProfileId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly profileId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionHeight'
+     */
+    readonly resolutionHeight: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionWidth'
+     */
+    readonly resolutionWidth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeriesTitle'
+     */
+    readonly seriesTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetDurationSeconds'
+     */
+    readonly targetDurationSeconds: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Theme'
+     */
+    readonly theme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +160,16 @@ export interface DramaProfile extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DramaProfile';
-  primaryKeyApiName: 'profileId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DramaProfile.ObjectSet;
     props: DramaProfile.Props;
     linksType: DramaProfile.Links;
     strictProps: DramaProfile.StrictProps;
-    requiredProps: 'profileId';
+    requiredProps: 'entityId';
     apiName: 'DramaProfile';
-    description: 'Configuration profile for a drama production actor including mesh and deployment settings.';
+    description: 'Top-level profile defining a mini-drama series including theme, format constraints, and production metadata.';
     displayName: 'Drama Profile';
     icon: {
       type: 'blueprint';
@@ -132,24 +178,26 @@ export interface DramaProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposals: $ObjectMetadata.Link<EpisodeProposal, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      episodeProposals: $ObjectMetadata.Link<EpisodeProposal, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'profileId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorIdentity'
+       *   display name: 'CanonicalTargetId'
        */
-      actorIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -165,6 +213,12 @@ export interface DramaProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -177,21 +231,51 @@ export interface DramaProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsScheduled'
+       *   display name: 'IsActive'
        */
-      isScheduled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeshManifest'
+       *   display name: 'OntologyVerificationState'
        */
-      meshManifest: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileId'
+       *   display name: 'RepositoryAnchorId'
        */
-      profileId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionHeight'
+       */
+      resolutionHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionWidth'
+       */
+      resolutionWidth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeriesTitle'
+       */
+      seriesTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetDurationSeconds'
+       */
+      targetDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Theme'
+       */
+      theme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +291,7 @@ export interface DramaProfile extends $ObjectTypeDefinition {
     };
     rid: 'ri.DramaProfile';
     status: 'ACTIVE';
-    titleProperty: 'profileId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +301,7 @@ export const DramaProfile = {
   type: 'object',
   apiName: 'DramaProfile',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'profileId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DramaProfile',

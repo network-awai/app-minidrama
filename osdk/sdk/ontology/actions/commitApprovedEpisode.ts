@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace commitApprovedEpisode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    committedAt: {
-      displayName: 'CommittedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    commitTimestamp: {
+      displayName: 'CommitTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -23,20 +29,20 @@ export namespace commitApprovedEpisode {
       nullable: false;
       type: 'timestamp';
     };
-    decisionId: {
-      displayName: 'DecisionId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    episodeId: {
-      displayName: 'EpisodeId';
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    episodeTitle: {
+      displayName: 'EpisodeTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,40 +53,34 @@ export namespace commitApprovedEpisode {
       nullable: false;
       type: 'string';
     };
-    finalScript: {
-      displayName: 'FinalScript';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    finalShotList: {
-      displayName: 'FinalShotList';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    phaseId: {
-      displayName: 'PhaseId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    title: {
-      displayName: 'Title';
+    productionPhase: {
+      displayName: 'ProductionPhase';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    renderingComplete: {
+      displayName: 'RenderingComplete';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,32 +98,32 @@ export namespace commitApprovedEpisode {
   };
 
   /**
-   * Commit a governance-approved episode plan to the append-only ledger.
+   * Append an approved episode to the production ledger as a work order.
    */
   export interface Params {
-    readonly committedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly commitTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decisionId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly episodeId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly episodeTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly finalScript: ActionParam.PrimitiveType<'string'>;
-
-    readonly finalShotList: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly productionPhase: ActionParam.PrimitiveType<'string'>;
 
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly renderingComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +133,7 @@ export namespace commitApprovedEpisode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Commit a governance-approved episode plan to the append-only ledger.
+     * Append an approved episode to the production ledger as a work order.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: commitApprovedEpisode.Params,
@@ -148,31 +148,31 @@ export namespace commitApprovedEpisode {
 }
 
 /**
- * Commit a governance-approved episode plan to the append-only ledger.
+ * Append an approved episode to the production ledger as a work order.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [committedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} commitTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [decisionId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} episodeId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} episodeTitle
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} finalScript
- * @param {ActionParam.PrimitiveType<"string">} finalShotList
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} [phaseId]
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} productionPhase
+ * @param {ActionParam.PrimitiveType<"boolean">} [renderingComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface commitApprovedEpisode extends ActionDefinition<commitApprovedEpisode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'commitApprovedEpisode';
-    description: 'Commit a governance-approved episode plan to the append-only ledger.';
+    description: 'Append an approved episode to the production ledger as a work order.';
     displayName: 'Commit Approved Episode';
     modifiedEntities: {
       ApprovedEpisode: {

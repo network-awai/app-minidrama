@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/minidrama-episode-production-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/minidrama-production-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.network-awai-app-minidrama-v1';
 /**
